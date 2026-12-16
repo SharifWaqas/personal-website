@@ -60,6 +60,6 @@ Treat skills as system metadata: terse, typographic, and subordinate to the work
 
 ## Projects
 
-Three featured project worlds: SafeStep, Log Analytics, and HexaDepth.
+The four featured project worlds are SafeStep, Log Analytics, HexaDepth, and AtlasEngine.
 
 They should be spatially and behaviorally distinct while clearly belonging to the same parent chaos system.

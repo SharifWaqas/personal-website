@@ -2423,8 +2423,14 @@ body {
   pointer-events: none;
 }
 
+@media (min-width: 901px) {
+  .story-chapter--right {
+    padding-right: calc(120px + 2.3vw);
+  }
+}
+
 .chapter-nav {
-  position: absolute;
+  position: fixed;
   z-index: 7;
   top: 50%;
   right: clamp(16px, 2.3vw, 34px);
@@ -2612,7 +2618,7 @@ body {
     transform: none;
     display: flex;
     justify-content: center;
-    gap: 8px;
+    gap: clamp(3px, 2vw, 8px);
     pointer-events: auto;
   }
 
@@ -2621,6 +2627,7 @@ body {
     width: 28px;
     height: 28px;
     padding: 0;
+    grid-template-columns: 1fr;
     display: grid;
     place-items: center;
     border: 1px solid rgba(240, 238, 232, 0.1);

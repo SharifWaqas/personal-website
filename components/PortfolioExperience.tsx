@@ -32,7 +32,6 @@ const G = 9.81;
 const DESKTOP_PENDULUM_COUNT = 200;
 const MOBILE_PENDULUM_COUNT = 80;
 const ANGLE_DELTA = (0.1 * Math.PI) / 180;
-const CHAPTER_COUNT = 8;
 
 const CAMERA_PRESETS: CameraPreset[] = [
   { scale: 1.0, focusX: 0.5, focusY: 0.48 },
@@ -42,6 +41,7 @@ const CAMERA_PRESETS: CameraPreset[] = [
   { scale: 2.52, focusX: 0.31, focusY: 0.61 },
   { scale: 2.52, focusX: 0.69, focusY: 0.61 },
   { scale: 2.32, focusX: 0.38, focusY: 0.56 },
+  { scale: 2.32, focusX: 0.62, focusY: 0.56 },
   { scale: 1.02, focusX: 0.5, focusY: 0.49 },
 ];
 
@@ -53,8 +53,11 @@ const CHAPTERS = [
   ["04", "SAFESTEP"],
   ["05", "INGESTION"],
   ["06", "HEXADEPTH"],
-  ["07", "CONTACT"],
+  ["07", "ATLASENGINE"],
+  ["08", "CONTACT"],
 ] as const;
+
+const CHAPTER_COUNT = CHAPTERS.length;
 
 const PRIMARY_SKILLS = new Set([
   "Python",
@@ -569,6 +572,12 @@ function PendulumField() {
         height * 0.48,
         hexaDepthStrength,
       );
+      drawSystemProof(
+        ["HTTP", "QUEUE", "MATCH", "LEASE", "RESULT"],
+        width * 0.5,
+        height * 0.48,
+        clamp01(1 - Math.abs(chapterFloat - 7) / 0.58),
+      );
 
       if (ending > 0.05 && !lowPower) {
         ctx.save();
@@ -808,35 +817,37 @@ export function PortfolioExperience({ profile, stats }: Props) {
               scroll / click to skip
             </div>
           ) : (
-            <>
-              <nav
-                className="chapter-nav"
-                aria-label="Portfolio chapters"
-              >
-                {CHAPTERS.map(([number, label], index) => (
-                  <button
-                    type="button"
-                    key={number}
-                    className={
-                      activeChapter === index ? "is-active" : undefined
-                    }
-                    onClick={() => goToChapter(index)}
-                    aria-current={
-                      activeChapter === index ? "step" : undefined
-                    }
-                  >
-                    <span>{number}</span>
-                    <b>{label}</b>
-                  </button>
-                ))}
-              </nav>
+            <div className="pendulum-story__scroll-hint">
+              scroll to enter the system
+            </div>
 
-              <div className="pendulum-story__scroll-hint">
-                scroll to enter the system
-              </div>
-            </>
           )}
         </div>
+
+        {introReady && (
+          <nav
+            className="chapter-nav"
+            aria-label="Portfolio chapters"
+          >
+            {CHAPTERS.map(([number, label], index) => (
+              <button
+                type="button"
+                key={number}
+                aria-label={`${number} ${label}`}
+                className={
+                  activeChapter === index ? "is-active" : undefined
+                }
+                onClick={() => goToChapter(index)}
+                aria-current={
+                  activeChapter === index ? "step" : undefined
+                }
+              >
+                <span>{number}</span>
+                <b>{label}</b>
+              </button>
+            ))}
+          </nav>
+        )}
 
         <div className="pendulum-story__chapters">
           <ChapterShell
@@ -1080,6 +1091,52 @@ export function PortfolioExperience({ profile, stats }: Props) {
 
           <ChapterShell
             index="07"
+            eyebrow="PROJECT / ATLASENGINE"
+            title="What if a worker crashes?"
+            side="right"
+          >
+            <p className="story-panel__lead">
+              AtlasEngine · Distributed job execution in Go
+            </p>
+            <p>
+              AtlasEngine queues jobs in PostgreSQL and matches each job to a
+              worker with the right workload support and enough memory. Workers
+              run SHA-256 hashing or batched CPU inference.
+            </p>
+            <div className="story-flow story-flow--proof">
+              <span>Submit</span>
+              <b>→</b>
+              <span>Queue</span>
+              <b>→</b>
+              <span>Match</span>
+              <b>→</b>
+              <span>Lease</span>
+              <b>→</b>
+              <span>Result</span>
+            </div>
+            <p>
+              If a worker stops renewing its lease, another can retry the job.
+              The original worker can finish late, but its result cannot
+              overwrite the new attempt.
+            </p>
+            <div className="story-project-facts">
+              <span><strong>100/100</strong> jobs completed</span>
+              <span><strong>96.55</strong> jobs/sec</span>
+              <span><strong>359 ms</strong> p95 completion time</span>
+            </div>
+            <p>Local load test with 3 workers and 16 concurrent clients.</p>
+            <a
+              className="story-project-link"
+              href="https://github.com/SharifWaqas/AtlasEngine"
+              target="_blank"
+              rel="noreferrer"
+            >
+              inspect AtlasEngine ↗
+            </a>
+          </ChapterShell>
+
+          <ChapterShell
+            index="08"
             eyebrow="RETURN TO SOURCE"
             title="Open channel."
             side="center"
