@@ -817,36 +817,37 @@ export function PortfolioExperience({ profile, stats }: Props) {
               scroll / click to skip
             </div>
           ) : (
-            <>
-              <nav
-                className="chapter-nav"
-                aria-label="Portfolio chapters"
-              >
-                {CHAPTERS.map(([number, label], index) => (
-                  <button
-                    type="button"
-                    key={number}
-                    aria-label={`${number} ${label}`}
-                    className={
-                      activeChapter === index ? "is-active" : undefined
-                    }
-                    onClick={() => goToChapter(index)}
-                    aria-current={
-                      activeChapter === index ? "step" : undefined
-                    }
-                  >
-                    <span>{number}</span>
-                    <b>{label}</b>
-                  </button>
-                ))}
-              </nav>
+            <div className="pendulum-story__scroll-hint">
+              scroll to enter the system
+            </div>
 
-              <div className="pendulum-story__scroll-hint">
-                scroll to enter the system
-              </div>
-            </>
           )}
         </div>
+
+        {introReady && (
+          <nav
+            className="chapter-nav"
+            aria-label="Portfolio chapters"
+          >
+            {CHAPTERS.map(([number, label], index) => (
+              <button
+                type="button"
+                key={number}
+                aria-label={`${number} ${label}`}
+                className={
+                  activeChapter === index ? "is-active" : undefined
+                }
+                onClick={() => goToChapter(index)}
+                aria-current={
+                  activeChapter === index ? "step" : undefined
+                }
+              >
+                <span>{number}</span>
+                <b>{label}</b>
+              </button>
+            ))}
+          </nav>
+        )}
 
         <div className="pendulum-story__chapters">
           <ChapterShell
