@@ -54,10 +54,10 @@ export const capabilityGroups: CapabilityGroup[] = [
       },
       {
         name: "Go",
-        tier: "EXPLORING",
+        tier: "WORKING",
         evidence:
-          "Currently learning for distributed systems and backend infrastructure.",
-        projects: ["Next systems project"],
+          "Built the AtlasEngine coordinator, scheduler, and workers in Go.",
+        projects: ["AtlasEngine"],
       },
     ],
   },
@@ -126,15 +126,15 @@ export const capabilityGroups: CapabilityGroup[] = [
         name: "PostgreSQL",
         tier: "CORE",
         evidence:
-          "Primary relational store across application and analytics systems.",
-        projects: ["SafeStep", "Log Analytics"],
+          "Stores application data, analytics, and AtlasEngine’s durable job queue.",
+        projects: ["SafeStep", "Log Analytics", "AtlasEngine"],
       },
       {
         name: "Queue Processing",
         tier: "STRONG",
         evidence:
-          "Producer-consumer buffering to decouple ingestion from database writes.",
-        projects: ["Log Analytics"],
+          "Buffered log ingestion and transactional job claims with renewable leases.",
+        projects: ["Log Analytics", "AtlasEngine"],
       },
       {
         name: "Batch Writes",

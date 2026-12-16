@@ -29,7 +29,7 @@ export const resume = {
     ],
   },
   skills: {
-    Languages: ["Python", "TypeScript", "SQL", "C++"],
+    Languages: ["Python", "Go", "TypeScript", "SQL", "C++"],
     Backend: [
       "FastAPI",
       "SQLAlchemy 2.0 (Async)",
@@ -59,6 +59,17 @@ export const resume = {
     ],
   },
   projects: [
+    {
+      name: "AtlasEngine — Distributed Job Execution",
+      period: "Nov 2026",
+      links: "github.com/SharifWaqas/AtlasEngine",
+      stack: "Go | PostgreSQL | Docker Compose | Prometheus | Grafana",
+      bullets: [
+        "Built a Go coordinator and workers for hashing and batched CPU inference, using PostgreSQL transactions and renewable leases to recover jobs after worker crashes.",
+        "Matched jobs to workers by workload and memory. In a simulation with mixed worker capabilities, the scheduler assigned all 32 jobs in the first round versus 16 each for FIFO and greedy scheduling.",
+        "Completed 100 of 100 jobs in a local three-worker load test at 96.55 jobs/sec with 359 ms p95 completion latency.",
+      ],
+    },
     {
       name: "HexaDepth — Priority-First Sonar Transmission (VOXO Blue Economy Winner)",
       period: "Nov 2026",
